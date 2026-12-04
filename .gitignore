@@ -1,0 +1,5 @@
+*.lic
+*.zip
+workspace/
+.DS_Store
+Thumbs.db
