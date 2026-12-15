@@ -23,6 +23,14 @@ Consulte [docs/VERBS.md](docs/VERBS.md) para a referência completa dos verbos.
 - **Zero UAC:** instalação integral no espaço do usuário.
 - **Simulação por padrão:** verbos de escrita executam uma `Transaction` real e revertem automaticamente sem `--apply`.
 
+## Documentação Técnica
+
+- [Referência de Verbos](docs/VERBS.md) — catálogo completo de verbos e schemas da CLI
+- [Manual de Operação (AGENTS.md)](docs/AGENTS.md) — anéis de execução, contratos e invariantes
+- [Guia de Skill para Agentes (SKILL.md)](docs/SKILL.md) — integração com agentes de IA e fluxo rápido
+- [Guia de Instalação](docs/INSTALL.md) — instalação no espaço do usuário, add-in e solução de problemas
+- [EULA](docs/EULA.md) — contrato de licença de usuário final
+
 ## Licença
 
 Software comercial proprietário da **START Automação Industrial Ltda** (`contato@startautomation.com.br`). Consulte [LICENSE](LICENSE) e a [EULA](https://startautomation.com.br/revit-cli/eula).

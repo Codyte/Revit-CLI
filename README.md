@@ -23,6 +23,14 @@ See [docs/VERBS.md](docs/VERBS.md) for the complete verb reference.
 - **Zero UAC:** installs in user space (`%USERPROFILE%\.agents\skills\revit-cli` and `%APPDATA%\Autodesk\Revit\Addins\2027\`).
 - **Dry-run by default:** write verbs execute a real Revit `Transaction` and roll back unless `--apply` is passed.
 
+## Technical Documentation
+
+- [Verb Reference](docs/VERBS.md) — complete CLI verb catalog and schemas
+- [Operating Manual (AGENTS.md)](docs/AGENTS.md) — execution rings, contracts, and invariants
+- [Agent Skill Guide (SKILL.md)](docs/SKILL.md) — AI agent integration and quick workflow
+- [Installation Guide](docs/INSTALL.md) — user-space setup, add-in registration, and troubleshooting
+- [EULA](docs/EULA.md) — end-user license agreement
+
 ## License
 
 Proprietary commercial software by **START Automação Industrial Ltda** (`contato@startautomation.com.br`). See [LICENSE](LICENSE) and the [EULA](https://startautomation.com.br/revit-cli/eula).
