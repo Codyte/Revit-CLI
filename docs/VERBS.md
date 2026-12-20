@@ -2,7 +2,7 @@
 
 # Verbs
 
-36 verbs across Ring 0 (offline) and Ring 1C (in-process `Rvt.Plugin`).
+40 verbs across Ring 0 (offline) and Ring 1C (in-process `Rvt.Plugin`).
 
 ## `help`
 
@@ -22,6 +22,18 @@ CLI version.
 
 Installed Revit versions: Revit.exe, API presence, user add-in folder. Ring 0.
 
+## `daemon`
+
+`revit daemon [status|start|stop] [--action status|start|stop] [--idle-sec N]`
+
+Inspect, start, or stop the persistent rvt.exe named-pipe daemon (default idle 180s). Ring 0.
+
+## `doctor`
+
+`revit doctor [--year YYYY]`
+
+Offline health check: add-in manifest, slot DLL SHA-256, trust state, IPC logs, and next hints. Ring 0.
+
 ## `file-info`
 
 `revit file-info FILE`
@@ -39,6 +51,12 @@ Inspect local Revit-CLI license status and machine ID offline, or pass --activat
 `revit feedback [--draft [--out FILE] [--max N]] | [FILE [--apply]]`
 
 Draft a friction report from telemetry, or validate/redact and send (--apply) a Markdown report. Ring 0.
+
+## `changelog`
+
+`revit changelog [--since X.Y.Z] [--search "a b"] [--verb NAME] [--max N] [--full]`
+
+Search CHANGELOG.md offline by release, keywords, or verb (capped <= 9.5 KB). Ring 0.
 
 ## `ifc-summary`
 
@@ -69,6 +87,12 @@ Query a cached model snapshot offline without Revit. Ring 0.
 `revit export-doc [--file MODEL] [--index SNAPSHOT.json] [--rules RULES.json] [--out FILE.md] [--include-time]`
 
 Deterministic Markdown engineering report (overview, levels, categories, rooms, warnings, rules) offline. Ring 0.
+
+## `export-bms`
+
+`revit export-bms [--input FILE] [--out FILE.json] [--folder Data.BMS] [--template IODriver20] [--separator SEP]`
+
+Export MEP/HVAC equipment from .ifc or JSON fixture to e3-spec/v1 preserving Revit UniqueId. Ring 0.
 
 ## `status`
 

@@ -26,9 +26,9 @@ One line of JSON on stdout: `{"ok":true,"verb":...,"data":...}` or
 
 ## 3. Rings
 
-- **Ring 0** (no Revit needed, 11 verbs): `help`, `version`, `env`, `file-info`, `licenses`, `feedback`, `ifc-summary`, `kb`, `index-sync`, `index-query`, `export-doc`.
+- **Ring 0** (no Revit needed, 15 verbs): `help`, `version`, `env`, `daemon`, `doctor`, `file-info`, `licenses`, `feedback`, `changelog`, `ifc-summary`, `kb`, `index-sync`, `index-query`, `export-doc`, `export-bms`.
 - **Ring 1B** (unattended `--file` + `--headless`): `--file PATH` operates on background models via `OpenDocumentFile`; `--headless` auto-launches minimized `Revit.exe /nosplash` when no session is running and closes it cleanly after the call.
-- **Ring 1C** (live Revit 2027 add-in, 25 verbs — 36 total): `status`, `doc-info`, `levels`, `views`, `sheets`, `categories`, `elements`, `params`, `warnings`, `links`, `worksets`, `families`, `schedules`, `param-set`, `type-set`, `sheet-create`, `view-place`, `schedule-export`, `export`, `purge`, `batch`, `rules-check`, `preview`, `building-build`, `building-extract`.
+- **Ring 1C** (live Revit 2027 add-in, 25 verbs — 40 total): `status`, `doc-info`, `levels`, `views`, `sheets`, `categories`, `elements`, `params`, `warnings`, `links`, `worksets`, `families`, `schedules`, `param-set`, `type-set`, `sheet-create`, `view-place`, `schedule-export`, `export`, `purge`, `batch`, `rules-check`, `preview`, `building-build`, `building-extract`.
 - There is no Ring 1A: Revit has no out-of-process API.
 
 ## 4. Invariants

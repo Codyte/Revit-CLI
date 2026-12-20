@@ -16,7 +16,7 @@ description: >-
 
 # revit — Revit-CLI
 
-36 verbs across Ring 0 (offline, including SHA-256 cached `index-sync`/`index-query` and `export-doc`), Ring 1B (`--file` / `--headless`), and Ring 1C (live Revit 2027 add-in). Read `AGENTS.md` before the first call and always invoke via `revit` (or `pwsh scripts/revit.ps1`).
+40 verbs across Ring 0 (offline, including `daemon`, `doctor`, `changelog`, SHA-256 cached `index-sync`/`index-query`, `export-doc`, and `export-bms`), Ring 1B (`--file` / `--headless`), and Ring 1C (live Revit 2027 add-in). Read `AGENTS.md` before the first call and always invoke via `revit` (or `pwsh scripts/revit.ps1`).
 
 ```powershell
 revit help                          # verb list (JSON)
