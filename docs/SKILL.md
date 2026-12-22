@@ -10,23 +10,27 @@ description: >-
 
 <!-- ====================== BEGIN NAV INDEX ====================== -->
 <!-- NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex) -->
-<!--   L15     1.0K  revit — Revit-CLI -->
-<!--   L31     720B  Feedback loop (`revit feedback`) -->
+<!--   L15     1.4K  revit — Revit-CLI -->
+<!--   L35     720B  Feedback loop (`revit feedback`) -->
 <!-- ======================= END NAV INDEX ======================= -->
 
 # revit — Revit-CLI
 
-40 verbs across Ring 0 (offline, including `daemon`, `doctor`, `changelog`, SHA-256 cached `index-sync`/`index-query`, `export-doc`, and `export-bms`), Ring 1B (`--file` / `--headless`), and Ring 1C (live Revit 2027 add-in). Read `AGENTS.md` before the first call and always invoke via `revit` (or `pwsh scripts/revit.ps1`).
+60 verbs across Ring 0 (35 offline verbs: IFC STEP analytics/BOM/diff/QA/search, `.rvt`/`.rfa`/`.rte` OLE streams/preview/folder scan, SHA-256 cached `index-sync`/`index-query`/`index-stats`/`index-diff`, `export-doc`, `export-bms`/`bms-diff`, `spec-validate`, `rooms-summary`, `rules-list`, `daemon` with warm cache, `doctor`, `changelog`), Ring 1B (`--file` / `--headless`), and Ring 1C (25 live Revit 2027 add-in verbs). Read `AGENTS.md` before the first call and always invoke via `revit` (or `pwsh scripts/revit.ps1`).
 
 ```powershell
-revit help                          # verb list (JSON); `help VERB --schema` for input schema
-revit env                           # installed Revit versions, add-in folders, and license status
+revit help                          # 60 verbs (JSON <= 9 KB); `help VERB --schema` for schema
+revit env                           # installed Revit versions, add-in folders, license status
 revit file-info model.rvt           # format year, build, worksharing, without Revit
+revit rvt-scan models/ --recursive  # batch header scan of .rvt/.rfa/.rte offline
+revit rvt-preview model.rvt --out thumb.png  # extract embedded PNG thumbnail offline
+revit ifc-bom model.ifc --group-by type      # offline IFC STEP BOM (counts, area, volume)
+revit ifc-qa model.ifc              # offline IFC QA rules (IFC-001..006)
+revit ifc-diff --base a.ifc --target b.ifc   # GlobalId & class delta diff offline
+revit spec-validate house.json --strict      # validate cad-building/v1 spec offline
 revit doc-info                      # live active document summary (Ring 1C)
-revit elements --category Walls     # locale-independent elements by UniqueId
+revit elements --category Walls     # locale-independent elements by UniqueId (Ring 1C)
 revit batch ops.json --file workspace/sample.rvt --headless  # unattended Ring 1B
-revit export --format pdf --out workspace/out.pdf
-revit building-build spec.json      # dry-run plan (--apply --out workspace/out.rvt)
 ```
 
 <!-- BEGIN START-CLI FEEDBACK -->

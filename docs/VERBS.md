@@ -2,244 +2,364 @@
 
 # Verbs
 
-40 verbs across Ring 0 (offline) and Ring 1C (in-process `Rvt.Plugin`).
+60 verbs across Ring 0 (offline) and Ring 1C (in-process `Rvt.Plugin`).
 
 ## `help`
 
 `revit help [VERB] [--json] [--schema]`
 
-List verbs, or one verb's usage. Output is always JSON.
+List verbs or show one verb usage/schema. Ring 0.
 
 ## `version`
 
 `revit version`
 
-CLI version.
+CLI version and product info. Ring 0.
 
 ## `env`
 
 `revit env`
 
-Installed Revit versions: Revit.exe, API presence, user add-in folder. Ring 0.
+Installed Revit versions, add-ins, and license. Ring 0.
 
 ## `daemon`
 
-`revit daemon [status|start|stop] [--action status|start|stop] [--idle-sec N]`
+`revit daemon [status|start|stop] [--idle-sec N]`
 
-Inspect, start, or stop the persistent rvt.exe named-pipe daemon (default idle 180s). Ring 0.
+Inspect, start, or stop rvt.exe daemon. Ring 0.
 
 ## `doctor`
 
 `revit doctor [--year YYYY]`
 
-Offline health check: add-in manifest, slot DLL SHA-256, trust state, IPC logs, and next hints. Ring 0.
+Offline add-in, slot SHA-256, trust, and IPC check. Ring 0.
 
 ## `file-info`
 
 `revit file-info FILE`
 
-Header of a .rvt/.rfa/.rte without Revit: format year, build, worksharing, central path. Ring 0.
+Read .rvt/.rfa/.rte format, build, worksharing. Ring 0.
 
 ## `licenses`
 
 `revit licenses [--activate]`
 
-Inspect local Revit-CLI license status and machine ID offline, or pass --activate to bind online. Ring 0.
+Inspect local license/machine ID or activate. Ring 0.
 
 ## `feedback`
 
-`revit feedback [--note "TEXT" | --draft | --file FILE | --history | --reset-cursor] [--apply]`
+`revit feedback [--note T|--draft|--file F|--history] [--apply]`
 
-Feedback Standard v2: draft from telemetry, validate/redact, preview, or send (--apply) Markdown reports. Ring 0.
+Feedback v2: draft, redact, preview, or send. Ring 0.
 
 ## `changelog`
 
-`revit changelog [--since X.Y.Z] [--search "a b"] [--verb NAME] [--max N] [--full]`
+`revit changelog [--since V] [--search Q] [--verb V] [--max N]`
 
-Search CHANGELOG.md offline by release, keywords, or verb (capped <= 9.5 KB). Ring 0.
+Search CHANGELOG.md offline by version/verb. Ring 0.
 
 ## `ifc-summary`
 
 `revit ifc-summary FILE.ifc`
 
-Stream STEP text summary of an IFC file (schema, project name, entity counts). Ring 0.
+IFC schema, project name, and top entity counts. Ring 0.
 
 ## `kb`
 
 `revit kb [TOPIC] [--list]`
 
-Read domain knowledge base topic, or list topics. Ring 0.
+Read domain KB topic or list topics. Ring 0.
 
 ## `index-sync`
 
 `revit index-sync --file MODEL.rvt [--force] [--pid N] [--headless]`
 
-Build or reuse a Ring-0 SHA-256 cached model snapshot. Ring 0.
+Build/reuse SHA-256 cached model snapshot. Ring 0.
 
 ## `index-query`
 
-`revit index-query --file MODEL.rvt [--kind KIND] [--category CAT] [--level LVL] [--id UID] [--filter Q]`
+`revit index-query --file M [--kind K] [--category C] [--level L] [--id U]`
 
-Query a cached model snapshot offline without Revit. Ring 0.
+Query cached model snapshot offline. Ring 0.
 
 ## `export-doc`
 
-`revit export-doc [--file MODEL] [--index SNAPSHOT.json] [--rules RULES.json] [--out FILE.md] [--include-time]`
+`revit export-doc [--file M|--index S] [--rules R] [--out F.md]`
 
-Deterministic Markdown engineering report (overview, levels, categories, rooms, warnings, rules) offline. Ring 0.
+Deterministic Markdown engineering report. Ring 0.
 
 ## `export-bms`
 
-`revit export-bms [--input FILE] [--out FILE.json] [--folder Data.BMS] [--template IODriver20] [--separator SEP]`
+`revit export-bms --input F [--out F.json] [--folder D] [--template T]`
 
-Export MEP/HVAC equipment from .ifc or JSON fixture to e3-spec/v1 preserving Revit UniqueId. Ring 0.
+Export MEP equipment to e3-spec/v1 JSON. Ring 0.
+
+## `ifc-levels`
+
+`revit ifc-levels FILE.ifc [--filter Q]`
+
+List IFC storeys with elevations and counts. Ring 0.
+
+## `ifc-spaces`
+
+`revit ifc-spaces FILE.ifc [--storey L] [--filter Q]`
+
+List IFC spaces with areas and volumes. Ring 0.
+
+## `ifc-types`
+
+`revit ifc-types FILE.ifc [--class T] [--filter Q]`
+
+List IFC element types with instance counts. Ring 0.
+
+## `ifc-elements`
+
+`revit ifc-elements FILE.ifc [--class T] [--storey L] [--name Q] [--id G]`
+
+Filter IFC elements with type and storey. Ring 0.
+
+## `ifc-psets`
+
+`revit ifc-psets FILE.ifc [--id G] [--class T] [--pset P] [--filter Q]`
+
+Inspect IFC PropertySets and quantities. Ring 0.
+
+## `ifc-materials`
+
+`revit ifc-materials FILE.ifc [--filter Q]`
+
+List IFC materials, layer sets, and usage. Ring 0.
+
+## `ifc-systems`
+
+`revit ifc-systems FILE.ifc [--type K] [--filter Q]`
+
+List IFC MEP systems/zones and members. Ring 0.
+
+## `ifc-bom`
+
+`revit ifc-bom FILE.ifc [--group-by all|class|type|storey|material]`
+
+Aggregate IFC BOM counts, area, volume, length. Ring 0.
+
+## `ifc-diff`
+
+`revit ifc-diff --base A.ifc --target B.ifc [--class T]`
+
+Diff two IFC files by GlobalId and class deltas. Ring 0.
+
+## `ifc-qa`
+
+`revit ifc-qa FILE.ifc [--severity error|warning|info]`
+
+Run offline IFC QA rules (IFC-001..006). Ring 0.
+
+## `ifc-search`
+
+`revit ifc-search FILE.ifc --query PAT [--regex] [--class T]`
+
+Search IFC names, tags, and pset properties. Ring 0.
+
+## `rvt-streams`
+
+`revit rvt-streams FILE [--filter Q]`
+
+List OLE compound storages and streams in .rvt. Ring 0.
+
+## `rvt-preview`
+
+`revit rvt-preview FILE [--out FILE.png]`
+
+Inspect or extract embedded RevitPreview PNG. Ring 0.
+
+## `rvt-scan`
+
+`revit rvt-scan [DIR] [--recursive] [--ext .rvt,.rfa] [--filter Q]`
+
+Scan folder for Revit files and header metadata. Ring 0.
+
+## `index-stats`
+
+`revit index-stats FILE_OR_JSON`
+
+Offline model health, category, and warning stats. Ring 0.
+
+## `index-diff`
+
+`revit index-diff --base A --target B [--kind K]`
+
+Diff two cached model indexes or snapshots. Ring 0.
+
+## `bms-diff`
+
+`revit bms-diff --base A --target B`
+
+Diff two e3-spec/v1 BMS exports by UniqueId. Ring 0.
+
+## `rules-list`
+
+`revit rules-list [--ring 0|1C|all] [--category C]`
+
+Catalog all Ring-0 and Ring-1C QA rules. Ring 0.
+
+## `spec-validate`
+
+`revit spec-validate SPEC.json [--strict]`
+
+Validate cad-building/v1 spec and QA checks. Ring 0.
+
+## `rooms-summary`
+
+`revit rooms-summary FILE [--level L] [--unplaced-only]`
+
+Aggregate rooms/spaces by level and area offline. Ring 0.
 
 ## `status`
 
 `revit status [--pid N] [--headless]`
 
-Live Revit version, build, PID and open documents via add-in pipe. Ring 1C.
+Live Revit version, build, PID, open docs. Ring 1C.
 
 ## `doc-info`
 
-`revit doc-info [--file PATH] [--pid N] [--headless]`
+`revit doc-info [--file P] [--pid N] [--headless]`
 
-Document metadata and element, level, view and sheet counts. Ring 1C.
+Document metadata and element counts. Ring 1C.
 
 ## `levels`
 
-`revit levels [--file PATH] [--pid N] [--headless]`
+`revit levels [--file P] [--pid N] [--headless]`
 
-List levels in the document ordered by elevation. Ring 1C.
+List levels ordered by elevation. Ring 1C.
 
 ## `views`
 
-`revit views [--include-templates] [--file PATH] [--pid N] [--headless]`
+`revit views [--include-templates] [--file P] [--pid N]`
 
 List views in the document. Ring 1C.
 
 ## `sheets`
 
-`revit sheets [--file PATH] [--pid N] [--headless]`
+`revit sheets [--file P] [--pid N] [--headless]`
 
-List sheets in the document ordered by sheet number. Ring 1C.
+List sheets ordered by sheet number. Ring 1C.
 
 ## `categories`
 
-`revit categories [--non-empty] [--model-only] [--file PATH] [--pid N] [--headless]`
+`revit categories [--non-empty] [--model-only] [--file P]`
 
-List document categories and element counts. Ring 1C.
+List categories and element counts. Ring 1C.
 
 ## `elements`
 
-`revit elements --category CAT [--level LVL] [--limit N] [--file PATH] [--pid N] [--headless]`
+`revit elements --category C [--level L] [--limit N] [--file P]`
 
-List elements in a category (name or BuiltInCategory) with UniqueId. Ring 1C.
+List elements in a category with UniqueId. Ring 1C.
 
 ## `params`
 
-`revit params --id UNIQUE_ID [--file PATH] [--pid N] [--headless]`
+`revit params --id UID [--file P] [--pid N]`
 
-List instance and type parameters for an element by UniqueId. Ring 1C.
+List instance and type parameters by UniqueId. Ring 1C.
 
 ## `warnings`
 
-`revit warnings [--file PATH] [--pid N] [--headless]`
+`revit warnings [--file P] [--pid N] [--headless]`
 
-List active model warnings grouped by cause and severity. Ring 1C.
+List active model warnings grouped by cause. Ring 1C.
 
 ## `links`
 
-`revit links [--file PATH] [--pid N] [--headless]`
+`revit links [--file P] [--pid N] [--headless]`
 
-List Revit and CAD links and imports with load status. Ring 1C.
+List Revit/CAD links and load status. Ring 1C.
 
 ## `worksets`
 
-`revit worksets [--file PATH] [--pid N] [--headless]`
+`revit worksets [--file P] [--pid N] [--headless]`
 
-List user worksets if the document is workshared. Ring 1C.
+List user worksets if workshared. Ring 1C.
 
 ## `families`
 
-`revit families [--category CAT] [--file PATH] [--pid N] [--headless]`
+`revit families [--category C] [--file P] [--pid N]`
 
 List loaded families in the document. Ring 1C.
 
 ## `schedules`
 
-`revit schedules [--file PATH] [--pid N] [--headless]`
+`revit schedules [--file P] [--pid N] [--headless]`
 
 List view schedules in the document. Ring 1C.
 
 ## `param-set`
 
-`revit param-set --id UID --param NAME --value VAL [--apply] [--confirm] [--file PATH] [--pid N] [--headless]`
+`revit param-set --id U --param P --value V [--apply] [--file F]`
 
-Set an instance or type parameter by UniqueId (dry-run by default; --apply commits). Ring 1C.
+Set parameter by UniqueId (dry-run default). Ring 1C.
 
 ## `type-set`
 
-`revit type-set --id UID --type TYPE_NAME_OR_UID [--apply] [--confirm] [--file PATH] [--pid N] [--headless]`
+`revit type-set --id U --type T [--apply] [--file F]`
 
-Change an element's type by name or UniqueId (dry-run by default; --apply commits). Ring 1C.
+Change element type by name or UniqueId. Ring 1C.
 
 ## `sheet-create`
 
-`revit sheet-create --number NUM --name NAME [--titleblock FAMILY_OR_UID] [--placeholder] [--apply] [--confirm] [--file PATH] [--pid N] [--headless]`
+`revit sheet-create --number N --name S [--placeholder] [--apply]`
 
-Create a sheet or placeholder sheet (dry-run by default; --apply commits). Ring 1C.
+Create sheet or placeholder (dry-run default). Ring 1C.
 
 ## `view-place`
 
-`revit view-place --sheet SHEET_NUM_OR_UID --view VIEW_NAME_OR_UID [--x MM] [--y MM] [--apply] [--confirm] [--file PATH] [--pid N] [--headless]`
+`revit view-place --sheet S --view V [--x M] [--y M] [--apply]`
 
-Place a view viewport on a sheet (dry-run by default; --apply commits). Ring 1C.
+Place view viewport on a sheet. Ring 1C.
 
 ## `schedule-export`
 
-`revit schedule-export --schedule NAME_OR_UID --out FILE.csv [--delimiter STR] [--confirm] [--file PATH] [--pid N] [--headless]`
+`revit schedule-export --schedule S --out F.csv [--delimiter D]`
 
-Export a view schedule to CSV outside transactions. Ring 1C.
+Export view schedule to CSV. Ring 1C.
 
 ## `export`
 
-`revit export --format pdf|ifc|dwg|png --out PATH [--views V1,V2] [--pixels N] [--confirm] [--file PATH] [--pid N] [--headless]`
+`revit export --format pdf|ifc|dwg|png --out P [--views V]`
 
-Export views or sheets to PDF, IFC, DWG, or PNG. Ring 1C.
+Export views or sheets to PDF/IFC/DWG/PNG. Ring 1C.
 
 ## `purge`
 
-`revit purge [--passes N] [--apply] [--confirm] [--file PATH] [--pid N] [--headless]`
+`revit purge [--passes N] [--apply] [--file P]`
 
-Purge unused elements in up to 5 cascading passes (dry-run by default). Ring 1C.
+Purge unused elements in cascading passes. Ring 1C.
 
 ## `batch`
 
-`revit batch FILE.json [--apply] [--confirm] [--file PATH] [--pid N] [--headless]`
+`revit batch FILE.json [--apply] [--file P] [--headless]`
 
-Execute a JSON batch of operations in a single TransactionGroup (dry-run by default). Ring 1C.
+Run JSON batch in one TransactionGroup. Ring 1C.
 
 ## `rules-check`
 
-`revit rules-check [--json] [--file PATH] [--pid N] [--headless]`
+`revit rules-check [--json] [--file P] [--pid N] [--headless]`
 
-Run QA rules (warnings, unplaced rooms, mandatory params, sheets without titleblocks). Ring 1C.
+Run QA rules (warnings, rooms, params, sheets). Ring 1C.
 
 ## `preview`
 
-`revit preview --out FILE.png [--view NAME_OR_UID] [--pixels N] [--file PATH] [--pid N] [--headless]`
+`revit preview --out F.png [--view V] [--pixels N] [--file P]`
 
 Export a view image to PNG. Ring 1C.
 
 ## `building-build`
 
-`revit building-build FILE.json [--template T.rte] [--out FILE.rvt] [--frames-dir DIR] [--apply] [--confirm] [--pid N] [--headless]`
+`revit building-build SPEC.json [--template T] [--out F.rvt] [--apply]`
 
-Validate or build a building spec (cad-building/v1) into a new .rvt model. Ring 1C.
+Build cad-building/v1 spec into a .rvt model. Ring 1C.
 
 ## `building-extract`
 
-`revit building-extract --out FILE.json [--file PATH] [--pid N] [--headless]`
+`revit building-extract --out F.json [--file P] [--headless]`
 
-Reverse-engineer an existing Revit model into a portable cad-building/v1 JSON spec. Ring 1C.
+Extract Revit model into cad-building/v1 JSON. Ring 1C.
